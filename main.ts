@@ -20,7 +20,9 @@ function count(buf: Buffer): [number, number] {
   let vowelFree = 0;
   let lineHasVowel = false;
   let hasLine = false; // any byte seen since the last LF (i.e. a line exists)
-  for (let i = 0; i < buf.length; i++) {
+  const len = buf.length;
+  const table = IS_VOWEL;
+  for (let i = 0; i < len; i++) {
     const b = buf[i];
     if (b === 10) {
       if (!lineHasVowel) vowelFree++;
@@ -28,7 +30,7 @@ function count(buf: Buffer): [number, number] {
       hasLine = false;
     } else {
       hasLine = true;
-      if (IS_VOWEL[b]) {
+      if (table[b]) {
         vowels++;
         lineHasVowel = true;
       }
